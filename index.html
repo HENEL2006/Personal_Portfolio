@@ -4,12 +4,12 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Index - MyResume Bootstrap Template</title>
+  <title>Henel Dixon</title>
   <meta content="" name="description">
   <meta content="" name="keywords">
 
   <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/bg-hero-main.jpg" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
   <!-- Fonts -->
@@ -26,14 +26,15 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    // initialise with your public key
+    (function(){
+      emailjs.init("1u82wCeNiGarywGtD");
+    })();
+  </script>
 
-  <!-- =======================================================
-  * Template Name: MyResume
-  * Template URL: https://bootstrapmade.com/free-html-bootstrap-template-my-resume/
-  * Updated: Jun 29 2024 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+
 </head>
 
 <body class="index-page">
@@ -66,7 +67,7 @@
         <div class="row justify-content-center">
           <div class="col-lg-9">
             <h2>Henel Dixon</h2>
-            <p>I'm <span class="typed" data-typed-items="Developer, Freelancer">Designer</span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span></p>
+            <p>I'm <span class="typed" data-typed-items="Developer, Freelancer">Developer</span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span></p>
             <div class="social-links">
               <a target="_blank" href="https://www.instagram.com/milophilehh/"><i class="bi bi-instagram"></i></a>
               <a target="_blank" href="https://www.linkedin.com/in/henel-dixon/"><i class="bi bi-linkedin"></i></a>
@@ -104,7 +105,7 @@
               <div class="col-lg-12">
                 <ul>
                   <li><i class="bi bi-chevron-right"></i> <strong>Birthday:</strong> <span>26 September 2006</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Website:</strong> <span>www.example.com</span></li>
+                  <!-- <li><i class="bi bi-chevron-right"></i> <strong>Website:</strong> <span>www.example.com</span></li> -->
                   <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>+91 9895839942</span></li>
                   <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>Ernakulam, Kerala</span></li>
                 </ul>
@@ -360,15 +361,15 @@
               </div>
             </div><!-- End Portfolio Item -->
 
-            <!-- <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-              <img src="assets/img/masonry-portfolio/masonry-portfolio-3.jpg" class="img-fluid" alt="">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
+              <img src="assets/img/Netflix Clone.png" class="img-fluid" alt="">
               <div class="portfolio-info">
-                <h4>Branding 1</h4>
+                <h4>Web</h4>
                 <p>Lorem ipsum, dolor sit</p>
-                <a href="assets/img/masonry-portfolio/masonry-portfolio-3.jpg" title="Branding 1" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                <a href="assets/img/Netflix Clone.png" title="Branding 1" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
                 <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
               </div>
-            </div>End Portfolio Item -->
+            </div>End Portfolio Item
 
             <!-- <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
               <img src="assets/img/masonry-portfolio/masonry-portfolio-4.jpg" class="img-fluid" alt="">
@@ -726,31 +727,35 @@
           </div>
 
           <div class="col-lg-8">
-            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+             <form id="contact-form" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+
               <div class="row gy-4">
 
                 <div class="col-md-6">
-                  <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+                  <label for="name-field" class="pb-2">Your Name</label>
+                  <input type="text" name="name" id="name-field" class="form-control" required>
                 </div>
 
-                <div class="col-md-6 ">
-                  <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+                <div class="col-md-6">
+                  <label for="email" class="pb-2">Your Email</label>
+                  <input type="email" class="form-control" name="email" id="email" required>
                 </div>
 
                 <div class="col-md-12">
-                  <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+                  <label for="subject" class="pb-2">Subject</label>
+                  <input type="text" class="form-control" name="subject" id="subject" required>
                 </div>
 
                 <div class="col-md-12">
-                  <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                  <label for="message" class="pb-2">Message</label>
+                  <textarea class="form-control" name="message" rows="10" id="message" required></textarea>
                 </div>
 
                 <div class="col-md-12 text-center">
-                  <div class="loading">Loading</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
-
-                  <button type="submit">Send Message</button>
+                  <div class="loading" style="display:none;">Loading…</div>
+                  <div class="error-message" style="display:none;color:red;color: white;"></div>
+                  <div class="sent-message" style="display:none;color:green; color: white;">Your message has been sent. Thank you!</div>
+                  <button type="button" onclick="sendmail()" class="btn btn-primary mt-3">Send Message</button>
                 </div>
 
               </div>
@@ -802,6 +807,58 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script>
+    function sendmail() {
+      const name = document.getElementById("name-field").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const subject = document.getElementById("subject").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      const errorBox = document.querySelector(".error-message");
+      const successBox = document.querySelector(".sent-message");
+      const loadingBox = document.querySelector(".loading");
+
+      errorBox.style.display = "none";
+      successBox.style.display = "none";
+      loadingBox.style.display = "none";
+
+      if (!name || !email || !subject || !message) {
+        errorBox.textContent = "⚠️ Please fill in all fields.";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        errorBox.textContent = "⚠️ Please enter a valid email address.";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      loadingBox.style.display = "block";
+
+      // Make sure these keys match your EmailJS template variables:
+      const parms = {
+        from_name: name,
+        from_email: email,
+        subject: subject,
+        message: message
+      };
+
+      emailjs.send("service_nxo6418","template_ue12kxc",parms,"1u82wCeNiGarywGtD")
+        .then(() => {
+          loadingBox.style.display = "none";
+          successBox.style.display = "block";
+          document.getElementById("contact-form").reset();
+        })
+        .catch((err) => {
+          loadingBox.style.display = "none";
+          errorBox.textContent = "❌ Failed to send. Try again later.";
+          errorBox.style.display = "block";
+          console.error("EmailJS Error:", err);
+        });
+    }
+  </script>
 
 </body>
 
